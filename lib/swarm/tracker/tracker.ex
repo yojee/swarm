@@ -1545,13 +1545,15 @@ defmodule Swarm.Tracker do
     end
   end
 
-  @global_blacklist MapSet.new([~r/^remsh.*$/, ~r/^.+_upgrader_.+$/, ~r/^.+_maint_.+$/])
+  defp global_blacklist(),
+    do: MapSet.new([~r/^remsh.*$/, ~r/^.+_upgrader_.+$/, ~r/^.+_maint_.+$/])
+
   # The list of configured ignore patterns for nodes
   # This is only applied if no blacklist is provided.
   defp node_blacklist() do
     Application.get_env(:swarm, :node_blacklist, [])
     |> MapSet.new()
-    |> MapSet.union(@global_blacklist)
+    |> MapSet.union(global_blacklist())
     |> MapSet.to_list()
   end
 
